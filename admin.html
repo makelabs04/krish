@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+<h2>Send Notification</h2>
+
+<input type="text" id="title" placeholder="Title">
+<input type="text" id="message" placeholder="Message">
+<button onclick="sendNotification()">Send</button>
+
+<script>
+function sendNotification() {
+  const title = document.getElementById("title").value;
+  const message = document.getElementById("message").value;
+
+  fetch("/send-notification", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, message })
+  })
+  .then(res => res.json())
+  .then(data => alert("Notification sent!"))
+  .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>
